@@ -26,7 +26,7 @@ public class LocalGPTService {
         } catch (Exception e) {
             e.printStackTrace();
             Map<String, Object> error = new HashMap<>();
-            error.put("reply", "⚠️ Error connecting to local GPT4All server");
+            error.put("reply", "Something went wrong. Please try again later.");
             return error;
         }
     }

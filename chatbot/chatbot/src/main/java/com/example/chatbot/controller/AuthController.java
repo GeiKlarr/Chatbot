@@ -1,6 +1,8 @@
 package com.example.chatbot.controller;
 
 import com.example.chatbot.model.User;
+import com.example.chatbot.model.UserDetails;
+import com.example.chatbot.repository.UserDetailsRepository;
 import com.example.chatbot.repository.UserRepository;
 import com.example.chatbot.security.JwtUtil;
 import com.example.chatbot.service.BaseService;
@@ -27,6 +29,9 @@ public class AuthController extends BaseService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    UserDetailsRepository userDetailsRepository;
     private final BCryptPasswordEncoder passwordEncoder;
     public AuthController(JwtUtil jwtUtil, UserService userService, UserRepository userRepository, BCryptPasswordEncoder passwordEncoder) {
         this.jwtUtil = jwtUtil;
@@ -91,7 +96,7 @@ public class AuthController extends BaseService {
         // ✅ Hash the password
         String encodedPassword = passwordEncoder.encode(password);
 
-        // ✅ Save new user (default role = STUDENT)
+
         User newUser = new User();
         newUser.setUsername(username);
         newUser.setEmail(email);
@@ -99,6 +104,12 @@ public class AuthController extends BaseService {
         newUser.setRole("STUDENT");
 
         userRepository.save(newUser);
+
+        // ✅ Create UserDetails (empty/default values for now)
+        UserDetails userDetails = new UserDetails();
+        userDetails.setUser(newUser);
+
+        userDetailsRepository.save(userDetails);
 
         // ✅ Generate JWT
         String token = jwtUtil.generateToken(username);

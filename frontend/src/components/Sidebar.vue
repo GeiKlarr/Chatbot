@@ -1,10 +1,12 @@
 <template>
   <div class="sidebar" :class="{ collapsed: isCollapsed }">
-    <!-- Hamburger always visible -->
     <button class="hamburger" @click="toggleSidebar">☰</button>
 
-    <!-- Menu items (hidden when collapsed) -->
     <ul v-if="!isCollapsed">
+      <!-- <button @click="startConversation">➕ Start Conversation</button> -->
+
+      <li @click="startConversation">Start Conversation</li>
+
 
       <router-link v-if="role === 'ADMIN'" to="/admin" class="menu-item">
         <li>Upload PDF</li>
@@ -18,8 +20,6 @@
         <li>Settings</li>
       </router-link>
 
-
-
       <li @click="handleLogout" class="menu-item">Logout</li>
     </ul>
   </div>
@@ -27,6 +27,7 @@
 
 <script>
 import { logout } from "../utils/auth";
+import { post } from "../utils/http";
 
 export default {
   data() {
@@ -36,18 +37,34 @@ export default {
     };
   },
   created() {
-    // Get user role from localStorage (or Vuex)
-    this.role = localStorage.getItem("role") || "USER"; // default role
+    this.role = localStorage.getItem("role") || "USER";
   },
   methods: {
     toggleSidebar() {
-      console.log(this.role)
       this.isCollapsed = !this.isCollapsed;
       this.$emit("sidebar-toggle", this.isCollapsed);
     },
     handleLogout() {
-      logout(); // clears storage
+      logout();
       this.$router.push("/login");
+    },
+    async startConversation() {
+      try {
+        console.log("terer")
+        const userId = this.$store.getters.getUserId;
+        // Check if user id has any conversation
+
+        // if none create first convo
+        console.log(userId)
+        // Create conversation
+
+
+        // const res = await post(`/api/conversations/start/${userId}`);
+        // const conversationId = res.data.id; // ✅ must use res.data
+        // this.$router.push(`/chat/${conversationId}`);
+      } catch (err) {
+        console.error("Failed to start conversation", err);
+      }
     },
   },
 };

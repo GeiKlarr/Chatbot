@@ -32,7 +32,7 @@ export async function get(url) {
 export async function post(url, data) {
   try {
     const response = await api.post(url, data);
-    return response.data;
+    return response;
   } catch (error) {
     return error.response?.data || { error: "An error occurred" };
   }

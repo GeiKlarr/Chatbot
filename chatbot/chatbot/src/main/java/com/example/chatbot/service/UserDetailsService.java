@@ -77,6 +77,8 @@ public class UserDetailsService {
                 return node;
             }
 
+            System.err.println(userId);
+
             Optional<UserDetails> detailsOpt = userDetailsRepository.findByUserId(userId);
             if (detailsOpt.isPresent()) {
                 User user = userOpt.get();

@@ -69,6 +69,8 @@ export default {
         const res = await post("/api/chatai", { message: question });
         const reply = res?.reply || res?.data?.reply || "⚠️ No reply from server";
         this.messages.push({ role: "bot", content: reply });
+
+        console.log(this.messages, "mess")
       } catch (err) {
         this.messages.push({
           role: "bot",

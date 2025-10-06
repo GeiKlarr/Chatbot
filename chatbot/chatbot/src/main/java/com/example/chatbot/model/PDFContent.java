@@ -11,7 +11,9 @@ public class PDFContent {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Lob // allows storing large text
+    @Column(nullable = false)
+    private String title;
+
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
 
@@ -27,7 +29,7 @@ public class PDFContent {
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    // ✅ Getters & Setters
+    // === Getters & Setters ===
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -45,4 +47,6 @@ public class PDFContent {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 }

@@ -21,6 +21,10 @@
           {{ loading ? "Logging in..." : "Login" }}
         </button>
       </form>
+      <p class="mt-3 text-center">
+        Didn't have an account yet?
+        <router-link to="/signup">Signup</router-link>
+      </p>
 
       <!-- Error -->
       <div v-if="error" class="alert alert-danger mt-3">
@@ -55,22 +59,22 @@ export default {
           password: this.password,
         });
 
-        if (res.token) {
+        if (res.data.token) {
           // ✅ Save JWT
-          localStorage.setItem("token", res.token);
-          localStorage.setItem("username", res.username);
-          localStorage.setItem("role", res.role);
+          localStorage.setItem("token", res.data.token);
+          localStorage.setItem("username", res.data.username);
+          localStorage.setItem("role", res.data.role);
 
-          console.log(res)
+          console.log(res.data)
           this.$store.dispatch("login", {
-            id: res.id,
-            username: res.username,
-            email: res.email,
-            token: res.token,
-            role: res.role
+            id: res.data.id,
+            username: res.data.username,
+            email: res.data.email,
+            token: res.data.token,
+            role: res.data.role
           });
 
-          if (res.role === 'ADMIN') {
+          if (res.data.role === 'ADMIN') {
             this.$router.push("/admin");
           } else {
             this.$router.push("/chat");
